@@ -34,12 +34,13 @@ crabbox-coordinator:
         require:
             - '@github.com/opencharly/layer-nodejs:v2026.314.0707'
             - '@github.com/opencharly/layer-supervisord:v2026.314.0710'
-            - '@github.com/opencharly/pod-postgresql:v2026.327.1758'
+            - '@github.com/opencharly/pod-postgresql:v2026.343.0252'
             - '@github.com/opencharly/layer-gh:v2026.328.0725'
         env:
             NODE_ENV: "production"
-        port:
-            - 8080
+        provide:
+            endpoint:
+                port-8080: {port: 8080}
         service:
             - name: crabbox-coordinator
               exec: /opt/crabbox-coordinator/start.sh
@@ -112,7 +113,6 @@ crabbox-coordinator:
               service:
                 service: crabbox-coordinator
                 running: true
-
 crabbox-coordinator-skill:
     skill:
         name: crabbox-coordinator
